@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest-host.json"><meta name="theme-color" content="#e8590c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Canteen Host"><link rel="apple-touch-icon" href="icons/host-192.png"><meta name="robots" content="noindex,nofollow"><title>Canteen Host Panel</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d1b16;--mu:#7a756a;--pr:#e8590c;--pr2:#fff1e8;--ok:#2b8a3e;--bd:#ece8df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--card:#1f1d1a;--tx:#f3efe6;--mu:#9d978a;--pr2:#33200f;--bd:#2e2b26;--ok:#51cf66}}
+:root[data-theme="dark"]{--bg:#141311;--card:#1f1d1a;--tx:#f3efe6;--mu:#9d978a;--pr2:#33200f;--bd:#2e2b26;--ok:#51cf66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit;color:var(--tx)}
+.app{max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:150px;position:relative}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:19px}.top small{color:var(--mu);display:block;font-size:12px}
+.pill{background:var(--pr2);color:var(--pr);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600}
+.sec{padding:0 16px}
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card);margin:6px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:none}
+.chip{padding:8px 14px;border-radius:20px;background:var(--card);border:1px solid var(--bd);white-space:nowrap;font-size:13px}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:10px}
+.em{font-size:34px;width:58px;height:58px;display:grid;place-items:center;background:var(--pr2);border-radius:14px}
+.item b{display:block}.item span{color:var(--mu);font-size:13px}.item .pr{margin-left:auto;text-align:right}
+.add{background:var(--pr);color:#fff;border-radius:10px;padding:6px 16px;font-weight:600;margin-top:6px}
+.step{display:inline-flex;align-items:center;gap:10px;background:var(--pr);color:#fff;border-radius:10px;margin-top:6px}
+.step button{color:#fff;font-size:18px;width:30px;height:30px}
+.bar{position:fixed;left:0;right:0;bottom:62px;max-width:440px;margin:0 auto;padding:0 12px;z-index:6}
+.cartbar{width:100%;background:var(--pr);color:#fff;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;font-weight:600;box-shadow:0 6px 20px rgba(232,89,12,.35);animation:up .25s}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav div{display:flex;width:100%;max-width:440px}
+.nav button{flex:1;padding:10px 0;font-size:12px;color:var(--mu)}.nav button.on{color:var(--pr);font-weight:700}.nav i{display:block;font-style:normal;font-size:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{font-size:14px;color:var(--mu);margin-bottom:8px;font-weight:600}
+.row{display:flex;justify-content:space-between;padding:4px 0}
+.row.t{font-weight:700;font-size:17px;border-top:1px dashed var(--bd);margin-top:6px;padding-top:10px}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.o{flex:1;min-width:30%;padding:10px 6px;border-radius:12px;border:1.5px solid var(--bd);text-align:center;font-size:13px}
+.o.on{border-color:var(--pr);background:var(--pr2);color:var(--pr);font-weight:600}
+.in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);margin-bottom:8px}
+.btn{width:100%;background:var(--pr);color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:16px}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd);margin-top:8px}
+.btn:disabled{opacity:.45}
+.back{color:var(--pr);padding:4px 16px;font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:grid;place-items:center}
+.ov div{background:var(--card);border-radius:20px;padding:30px 36px;text-align:center}
+.spin{width:40px;height:40px;border:4px solid var(--bd);border-top-color:var(--pr);border-radius:50%;margin:0 auto 12px;animation:r .7s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:grid;place-items:center;margin:8px auto;animation:pop .35s}
+@keyframes pop{from{transform:scale(.3)}}
+.bill{text-align:center}.bill .row{text-align:left}
+.qr{width:120px;height:120px;margin:10px auto 4px;display:block;background:#fff;padding:6px;border-radius:8px}
+.prog{display:flex;gap:4px;margin:10px 0 4px}.prog i{flex:1;height:6px;border-radius:4px;background:var(--bd)}.prog i.on{background:var(--ok)}
+.st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--pr2);color:var(--pr)}
+.st.Ready{background:#e6f6e9;color:#2b8a3e}.st.Collected{background:var(--bd);color:var(--mu)}
+.fade{animation:up .25s}
+/* host */
+.host{max-width:1000px;margin:0 auto;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}.stat b{font-size:24px;display:block}.stat span{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600}
+.empty{text-align:center;color:var(--mu);padding:40px 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sm{padding:8px 14px;border-radius:10px;background:var(--pr);color:#fff;font-weight:600;font-size:14px}
+.sm.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+</style></head><body><div id="root"></div>
+<script>
+const M=[
+["Vada Pav",20,"Snacks","🥔"],["Samosa (2)",30,"Snacks","🥟"],["Misal Pav",60,"Meals","🍛"],["Poha",35,"Snacks","🍚"],
+["Veg Sandwich",45,"Snacks","🥪"],["Grilled Sandwich",60,"Snacks","🥙"],["Veg Thali",90,"Meals","🍱"],["Chole Bhature",70,"Meals","🫓"],
+["Masala Dosa",65,"Meals","🥞"],["Veg Fried Rice",80,"Meals","🍜"],["French Fries",50,"Snacks","🍟"],["Veg Burger",55,"Snacks","🍔"],
+["Cutting Chai",12,"Drinks","☕"],["Cold Coffee",50,"Drinks","🧋"],["Lemon Soda",30,"Drinks","🥤"],["Fresh Lime Water",25,"Drinks","🍋"],
+["Ice Cream Cup",40,"Dessert","🍨"],["Gulab Jamun (2)",35,"Dessert","🍡"]].map((a,i)=>({id:i,n:a[0],p:a[1],o:a[1],c:a[2],e:a[3],off:false}));
+const CATS=["All","Snacks","Meals","Drinks","Dessert"],SLOTS=["Short Break · 10:30","Lunch · 12:30","Evening · 3:30"],FLOW=["Placed","Preparing","Ready","Collected"];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PIN="2026"; /* change this staff PIN */
+const K="cc_orders_v1";let O=[];
+const KM="cc_menu_v1";
+const load=()=>{try{O=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}try{const o=JSON.parse(localStorage.getItem(KM)||"{}");M.forEach(m=>{const x=o[m.id]||{};m.p=x.p??m.o;m.off=!!x.off})}catch(e){}};
+const saveM=()=>{try{const o={};M.forEach(m=>{if(m.p!=m.o||m.off)o[m.id]={p:m.p,off:m.off}});localStorage.setItem(KM,JSON.stringify(o))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(O))}catch(e){}};
+load();
+const S={v:"menu",cat:"All",q:"",cart:{},slot:SLOTS[0],name:"",roll:"",pay:"UPI",bill:null,busy:false};
+const sub=()=>Object.entries(S.cart).reduce((t,[i,q])=>t+M[i].p*q,0),cnt=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const gst=x=>Math.round(x*.05),inr=n=>"₹"+n;
+const isHost=()=>true;
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"just now":m+" min ago"};
+function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const n=21;let s="";const f=(x,y)=>{for(const [a,b] of [[0,0],[n-7,0],[0,n-7]])if(x>=a&&x<a+7&&y>=b&&y<b+7){const dx=x-a,dy=y-b;return dx==0||dy==0||dx==6||dy==6||(dx>1&&dx<5&&dy>1&&dy<5)}return null};
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=f(x,y);if(v===null){h=(h*1103515245+12345)>>>0;v=(h>>16)&1}if(v)s+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+return `<svg class="qr" viewBox="0 0 21 21" fill="#000" shape-rendering="crispEdges">${s}</svg>`}
+function bar(o){const i=FLOW.indexOf(o.status);return `<div class="prog">${FLOW.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>`}
+
+/* ---------- customer ---------- */
+function grid(){const L=M.filter(m=>(S.cat=="All"||m.c==S.cat)&&m.n.toLowerCase().includes(S.q.toLowerCase()));
+return L.length?L.map(m=>{const q=S.cart[m.id]||0;if(m.off)return `<div class="item" style="opacity:.5"><div class="em">${m.e}</div><div><b>${m.n}</b><span>Sold out today</span></div></div>`;return `<div class="item"><div class="em">${m.e}</div><div><b>${m.n}</b><span>${m.c}</span></div><div class="pr"><b>${inr(m.p)}</b>${q?`<div class="step"><button data-d="-1" data-i="${m.id}">−</button>${q}<button data-d="1" data-i="${m.id}">+</button></div>`:`<button class="add" data-d="1" data-i="${m.id}">Add</button>`}</div></div>`}).join(""):'<div class="empty">No items found</div>'}
+function cust(){let h="",v=S.v;
+if(v=="menu")h=`<div class="top"><div><h1>🎓 PCCOER Canteen</h1><small>Pimpri Chinchwad College of Engineering &amp; Research</small></div><a class="pill" href="#host" style="text-decoration:none">Host panel</a></div><div class="sec"><input class="search" id="q" placeholder="Search food or drinks" value="${esc(S.q)}"></div><div class="chips">${CATS.map(c=>`<button class="chip ${S.cat==c?"on":""}" data-cat="${c}">${c}</button>`).join("")}</div><div class="sec" id="grid">${grid()}</div>`;
+if(v=="cart"){const s=sub(),g=gst(s);h=`<div class="top"><h1>Your cart</h1></div><button class="back" data-v="menu">← Menu</button><div class="sec fade"><div class="card">${Object.entries(S.cart).map(([i,q])=>`<div class="row"><span>${M[i].e} ${M[i].n} × ${q}</span><b>${inr(M[i].p*q)}</b></div>`).join("")}<div class="row"><span>GST (5%)</span><span>${inr(g)}</span></div><div class="row t"><span>Total</span><span>${inr(s+g)}</span></div></div>
+<div class="card"><h3>Pickup break slot</h3><div class="opt">${SLOTS.map(x=>`<button class="o ${S.slot==x?"on":""}" data-slot="${x}">${x.replace(" · ","<br>")}</button>`).join("")}</div></div>
+<div class="card"><h3>Your details</h3><input class="in" id="nm" placeholder="Full name" value="${esc(S.name)}"><input class="in" id="rl" placeholder="Roll no. / Staff ID" value="${esc(S.roll)}"></div><button class="btn" id="go" ${S.name.trim()&&S.roll.trim()?"":"disabled"} data-v="pay">Proceed to pay ${inr(s+g)}</button></div>`}
+if(v=="pay"){const t=sub()+gst(sub());h=`<div class="top"><h1>Payment</h1></div><button class="back" data-v="cart">← Cart</button><div class="sec fade"><div class="card"><div class="row t" style="border:0;margin:0;padding:0"><span>Amount payable</span><span>${inr(t)}</span></div></div><div class="card"><h3>Pay with (demo)</h3><div class="opt">${["UPI","Card","Wallet"].map(x=>`<button class="o ${S.pay==x?"on":""}" data-pay="${x}">${x}</button>`).join("")}</div><p style="color:var(--mu);font-size:12px;margin-top:10px">Demo mode: no real money is charged.</p></div><button class="btn" id="pay">Pay ${inr(t)}</button></div>`}
+if(v=="bill"&&S.bill){const o=S.bill;h=`<div class="top"><h1>E-Bill</h1></div><div class="sec fade bill"><div class="tick">✓</div><h2>Payment successful</h2><p style="color:var(--mu);margin:4px 0 14px">Show this bill at the counter during your slot.</p><div class="card"><h3>PCCOER Smart Canteen · ${o.bill}</h3><div class="row"><span>Token</span><b style="font-size:20px;color:var(--pr)">#${o.tok}</b></div><div class="row"><span>Name</span><span>${esc(o.name)} (${esc(o.roll)})</span></div><div class="row"><span>Slot</span><span>${o.slot}</span></div><div class="row"><span>Paid via</span><span>${o.pay} · ${new Date(o.t).toLocaleString()}</span></div><hr style="border:0;border-top:1px dashed var(--bd);margin:8px 0">${o.items.map(i=>`<div class="row"><span>${i.n} × ${i.q}</span><span>${inr(i.p*i.q)}</span></div>`).join("")}<div class="row"><span>Subtotal</span><span>${inr(o.sub)}</span></div><div class="row"><span>GST 5%</span><span>${inr(o.gst)}</span></div><div class="row t"><span>Total paid</span><span>${inr(o.total)}</span></div>${qr(o.bill)}<small style="color:var(--mu)">Scan to verify order</small></div><button class="btn" data-v="orders">Track my order</button><button class="btn g" data-v="menu">Order more</button></div>`}
+if(v=="orders"){h=`<div class="top"><h1>My orders</h1></div><div class="sec">${O.length?O.slice().reverse().map(o=>`<div class="card fade"><div class="row"><b>Token #${o.tok} · ${inr(o.total)}</b><span class="st ${o.status}">${o.status}</span></div><div style="color:var(--mu);font-size:13px">${o.items.map(i=>i.n+" ×"+i.q).join(", ")}</div>${bar(o)}<div class="row" style="font-size:13px;color:var(--mu)"><span>${o.slot} · ${ago(o.t)}</span><button style="color:var(--pr);font-weight:600" data-bill="${o.id}">View bill</button></div></div>`).join(""):'<div class="empty">No orders yet.<br>Your orders will appear here.</div>'}</div>`}
+const n=cnt();
+return `<div class="app">${h}</div>${n&&(v=="menu")?`<div class="bar"><button class="cartbar" data-v="cart"><span>${n} item${n>1?"s":""} · ${inr(sub())}</span><span>View cart →</span></button></div>`:""}<div class="nav"><div><button class="${v!="orders"?"on":""}" data-v="menu"><i>🍽️</i>Menu</button><button data-v="cart" class="${v=="cart"?"on":""}"><i>🛒</i>Cart${n?" ("+n+")":""}</button><button class="${v=="orders"?"on":""}" data-v="orders"><i>🧾</i>Orders</button></div></div>`}
+
+/* ---------- host ---------- */
+let HF="All";
+function host(){const tp={};O.forEach(o=>o.items.forEach(i=>tp[i.n]=(tp[i.n]||0)+i.q));const tl=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=tl.length?tl[0][1]:1;const paid=O.reduce((a,o)=>a+o.total,0),act=O.filter(o=>o.status!="Collected").length;
+const L=O.slice().reverse().filter(o=>HF=="All"||o.status==HF);
+return `<div class="host"><div class="hd"><div><h1>🎓 PCCOER Canteen · Host Dashboard</h1><span style="color:var(--mu)">Live orders &amp; payments</span></div><button class="sm g" id="lo">Log out</button></div>
+<div class="stats"><div class="stat"><b>${O.length}</b><span>Total orders</span></div><div class="stat"><b>${act}</b><span>Active orders</span></div><div class="stat"><b>${inr(paid)}</b><span>Revenue collected</span></div><div class="stat"><b>${O.length?inr(Math.round(paid/O.length)):"₹0"}</b><span>Avg. order value</span></div></div>
+<div class="chips" style="padding-left:0">${["All",...FLOW].map(f=>`<button class="chip ${HF==f?"on":""}" data-hf="${f}">${f}</button>`).join("")}</div>
+${L.length?`<div class="grid">${L.map(o=>{const i=FLOW.indexOf(o.status),nx=FLOW[i+1];return `<div class="card fade"><div class="row"><b style="font-size:18px">Token #${o.tok}</b><span class="st ${o.status}">${o.status}</span></div><div style="font-size:13px;color:var(--mu)">${esc(o.name)} · ${esc(o.roll)}<br>${o.slot} · ${ago(o.t)}</div><div style="margin:8px 0">${o.items.map(x=>`<div class="row" style="padding:2px 0"><span>${x.n} × ${x.q}</span></div>`).join("")}</div>${bar(o)}<div class="row"><b>${inr(o.total)} <span style="color:var(--ok);font-size:12px">PAID · ${o.pay}</span></b></div>${nx?`<button class="btn" style="padding:10px;font-size:14px" data-adv="${o.id}">Mark as ${nx}</button>`:""}</div>`}).join("")}</div>`:'<div class="empty">No orders to show yet. Place one from the customer app.</div>'}
+<h2 style="margin:22px 0 8px;font-size:18px">Payments</h2><div class="card tbl">${O.length?`<table><tr><th>Bill no.</th><th>Customer</th><th>Method</th><th>Time</th><th>Amount</th><th>Status</th></tr>${O.slice().reverse().map(o=>`<tr><td>${o.bill}</td><td>${esc(o.name)}</td><td>${o.pay}</td><td>${new Date(o.t).toLocaleTimeString()}</td><td><b>${inr(o.total)}</b></td><td style="color:var(--ok)">Success</td></tr>`).join("")}</table>`:'<div class="empty">No payments yet</div>'}</div>
+<h2 style="margin:22px 0 8px;font-size:18px">Top selling items</h2><div class="card">${tl.length?tl.map(([n,q])=>`<div class="row" style="align-items:center;gap:10px"><span style="width:130px">${n}</span><div style="flex:1;background:var(--bd);border-radius:6px;height:10px"><div style="width:${q/mx*100}%;height:10px;border-radius:6px;background:var(--pr)"></div></div><b>${q}</b></div>`).join(""):'<div class="empty">Sales chart appears after the first order</div>'}</div>
+<h2 style="margin:22px 0 8px;font-size:18px">Menu management</h2><div class="card">${M.map(m=>`<div class="row" style="align-items:center"><span>${m.e} ${m.n}</span><span style="display:flex;gap:8px;align-items:center">₹<input type="number" min="1" value="${m.p}" data-price="${m.id}" style="width:64px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--bg)"><button class="sm ${m.off?"g":""}" data-tog="${m.id}">${m.off?"Sold out":"Available"}</button></span></div>`).join("")}</div>
+<button class="sm g" id="clr">Clear all demo data</button></div>`}
+
+let AUTH=0;const authed=()=>{try{return sessionStorage.getItem("cc_auth")==="1"}catch(e){return AUTH}};
+const setAuth=v=>{AUTH=v;try{v?sessionStorage.setItem("cc_auth","1"):sessionStorage.removeItem("cc_auth")}catch(e){}};
+const login=()=>`<div class="host" style="max-width:360px;margin-top:12vh"><div class="card" style="text-align:center"><div class="em" style="margin:0 auto 10px">🔒</div><h2>Staff login</h2><p style="color:var(--mu);margin:6px 0 12px">Enter the host PIN to view orders &amp; payments</p><input class="in" id="pin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off"><div id="err" style="color:#e03131;min-height:20px;font-size:13px"></div><button class="btn" id="li">Unlock</button></div></div>`;
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="pin")$("#li").click()});
+/* ---------- render + events ---------- */
+function render(){if(!authed()&&$("#pin"))return;const y=scrollY;$("#root").innerHTML=authed()?host():login();if(S.keep){scrollTo(0,y)}S.keep=0}
+function toast(h){const d=document.createElement("div");d.className="ov";d.innerHTML="<div>"+h+"</div>";document.body.appendChild(d);return d}
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;S.keep=1;
+if(d.d){const i=d.i,q=(S.cart[i]||0)+ +d.d;q>0?S.cart[i]=q:delete S.cart[i];render();return}
+if(d.cat){S.cat=d.cat;render();return}
+if(d.v){if(d.v=="cart"&&!cnt()){S.v="menu"}else S.v=d.v;S.keep=0;scrollTo(0,0);render();return}
+if(d.slot){S.slot=d.slot;render();return}
+if(d.pay){S.pay=d.pay;render();return}
+if(d.bill){S.bill=O.find(o=>o.id==d.bill);S.v="bill";S.keep=0;scrollTo(0,0);render();return}
+if(d.tog){const m=M[d.tog];m.off=!m.off;saveM();render();return}
+if(d.hf){HF=d.hf;render();return}
+if(d.adv){load();const o=O.find(x=>x.id==d.adv);if(o){o.status=FLOW[FLOW.indexOf(o.status)+1];save()}render();return}
+if(t.id=="li"){if($("#pin").value===PIN){setAuth(1);render()}else $("#err").textContent="Wrong PIN. Try again.";return}
+if(t.id=="lo"){setAuth(0);render();return}
+if(t.id=="clr"){if(t.dataset.sure){O=[];save();render()}else{t.dataset.sure=1;t.textContent="Tap again to confirm";}return}
+if(t.id=="pay"&&!S.busy){S.busy=1;const ov=toast('<div class="spin"></div>Processing '+S.pay+" payment…");
+setTimeout(()=>{load();const s=sub(),g=gst(s),n=O.length+1;
+const o={id:"o"+Date.now(),bill:"INV-"+String(2600+n)+"-"+Math.floor(Math.random()*900+100),tok:100+n,name:S.name.trim(),roll:S.roll.trim(),slot:S.slot,pay:S.pay,items:Object.entries(S.cart).map(([i,q])=>({n:M[i].n,p:M[i].p,q})),sub:s,gst:g,total:s+g,status:"Placed",t:Date.now()};
+O.push(o);save();S.bill=o;S.cart={};S.v="bill";S.busy=0;ov.remove();S.keep=0;scrollTo(0,0);render()},1400)}});
+document.addEventListener("input",e=>{const t=e.target;
+if(t.dataset.price){M[t.dataset.price].p=Math.max(1,+t.value||1);saveM()}
+if(t.id=="q"){S.q=t.value;$("#grid").innerHTML=grid()}
+if(t.id=="nm"||t.id=="rl"){S[t.id=="nm"?"name":"roll"]=t.value;$("#go").disabled=!(S.name.trim()&&S.roll.trim())}});
+addEventListener("hashchange",()=>{load();scrollTo(0,0);render()});
+addEventListener("storage",e=>{if(e.key==KM){load();if(isHost()){S.keep=1;render()}else if(S.v=="menu"&&$("#grid"))$("#grid").innerHTML=grid()}if(e.key==K){load();if(isHost()||S.v=="orders"){S.keep=1;render()}}});
+setInterval(()=>{if(document.hidden)return;if(isHost()||S.v=="orders"){const a=JSON.stringify(O);load();if(JSON.stringify(O)!=a){S.keep=1;render()}}},2500);
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
